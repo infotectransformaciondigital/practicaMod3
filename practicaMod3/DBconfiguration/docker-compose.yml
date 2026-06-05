@@ -28,7 +28,9 @@ services:
       - postgres
     volumes:
       - pgadmin_data:/var/lib/pgadmin
-
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01_init.sql
+      - ./save_data.sql:/docker-entrypoint-initdb.d/02_save_data.sql
 volumes:
   postgres_data:
   pgadmin_data:
